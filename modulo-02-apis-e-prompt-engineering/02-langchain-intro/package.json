@@ -14,7 +14,7 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@langchain/core": "^1.1.19",
+    "@langchain/core": "^1.1.48",
     "@types/node": "^24.13.3",
     "fastify": "^5.7.4",
     "langchain": "^1.2.17"

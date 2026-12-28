@@ -1,4 +1,8 @@
 import Fastify from 'fastify';
+import { buildGraph } from './graph/graph.ts';
+import { HumanMessage } from 'langchain';
+
+const graph = buildGraph()
 
 export const createServer = () => {
 	const app = Fastify({ logger: false });
@@ -19,7 +23,10 @@ export const createServer = () => {
 		async (request, reply) => {
 			try {
 				const { question } = request.body as { question: string };
-				reply.send('response ok');
+				const response = await graph.invoke({
+					messages: [new HumanMessage(question)]
+				})
+				reply.send(response.output);
 			} catch (error) {
 				console.error({ error }, 'Error handling /chat request');
 				return reply.code(500);
